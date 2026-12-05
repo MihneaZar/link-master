@@ -162,7 +162,7 @@ def gkeep_upload():
     print(colored("Upload complete.\n", "light_blue"))
 
 
-def print_entry_details(entry, removed_links=[]):
+def print_entry_details(entry, removed_links=[], shorten_links=True):
     print_entry  = f'{colored("Description", "light_blue")}: {entry[DESC]}\n'
     print_entry += f'{colored("Open in incognito mode", "light_blue")}: {entry[INCOGNITO]}\n'
     print_entry += f'{colored("Links", "light_blue")}:'
@@ -178,7 +178,7 @@ def print_entry_details(entry, removed_links=[]):
         else:
             index_length = len("xx. ")
 
-        if shutil.get_terminal_size()[0] < index_length + len(name) - 1:
+        if shorten_links and shutil.get_terminal_size()[0] < index_length + len(name) - 1:
             name = name[:shutil.get_terminal_size()[0] - index_length - 2] + '-'
 
         print_entry += name
@@ -520,7 +520,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 console.separateInteraction(message=colored("Link list is empty.\n", "light_blue"))
                 continue
 
-            console.separateInteraction(message=f'{print_entry_details(json_data[DATA][curr_pos])}\n')
+            console.separateInteraction(message=f'{print_entry_details(json_data[DATA][curr_pos], shorten_links=False)}\n')
 
             continue
 
