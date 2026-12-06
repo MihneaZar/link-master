@@ -14,7 +14,7 @@ A Link List page contains multiple entries. An entry has a description (e.g. "Di
 ## Additional Information
 The program opens the links in Google Chrome / Google Incognito. <br>
 Typing ```?``` while in the app will print the help pages (for the Link Lists Menu, or the Link List pages). <br>
-The program can be run with the name of one of the Link Lists as the argument (e.g. ```python3 link_master.py Dictionaries```) to open that Link List directly from the command line. This also works for Link Lists with names which include spaces. <br>
+The program can be run with the name of one of the Link Lists as the argument (e.g. ```python link_master.py Dictionaries```) to open that Link List directly from the command line. This also works for Link Lists with names which include spaces. <br>
 Only tested on Windows 11.
 
 ## Google Keep
@@ -22,7 +22,7 @@ As an additional functionality, the program can save the Link Lists to Google Ke
 For this, it requires a Google Master Token. <br>
 To obtain Google Master Token, a Google Access Token is required, and the explanation of how to get one is [here](https://github.com/rukins/gpsoauth-java/blob/b74ebca999d0f5bd38a2eafe3c0d50be552f6385/README.md#receiving-an-authentication-token). <br>
 If you already have your account's Google Master Token, you can save it directly through the setup. <br>
-Simply run ```python3 keep_setup.py```, and it will provide some additional information. 
+Simply run ```python keep_setup.py```, and it will provide some additional information. 
 ### Important Notes
 - as the name suggests, the Master Token grants access to your **entire Google account**. Therefore, protect it with your life, and never share it or publish it online;
 - the app saves the Master Token only locally, in a file named ```.paths``` in the [metadata](metadata) folder. The Master Token is required for Google Keep uploads, but this feature is completely optional;
