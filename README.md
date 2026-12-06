@@ -39,8 +39,7 @@ By default, the Link Master includes a Link List named ```Examples``` with the f
 The ```{Word to search for}``` section will prompt the text "Word to search for: " on every link open, and will concatenate the response to the end of https://www.thesaurus.com/browse/. Therefore, the user can search for words on [Thesaurus](https://www.thesaurus.com/browse/) directly from the program. <br>
 The prompt for user input can be inserted into any part of the link, including the domain name.
 3. The third example is similar to the second, but it uses a variable: ```var search_str = {Word to search for}```. That way, all appearances of ```{search_str}``` in links will be changed to the user's response to the "Word to search for: " prompt. <br>
-The order between variables and the links which use them does not matter, since the variables are resolved first, then the links are opened.
-<br>
+The order between variables and the links which use them does not matter, since the variables are resolved first, then the links are opened. <br>
 4. Examples four and five show how to utilise input validation (with autocomplete). Add ```<option1|option2|...>``` after the prompt to validate the input, where the options can either be case-sensitive text, or ```x-y```, where x and y are non-negative integers, validation which accepts any integer value between x an y. 
 
 -------------------------------------------------------------------------
