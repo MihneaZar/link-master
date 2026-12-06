@@ -1,7 +1,8 @@
 ## Description
 Console application for keeping track of important links, in separate lists, containing entries that can have one or more links. <br>
 The main page contains the list of Link Lists (e.g. one list could be with entries for different online dictionaries, another could be for frequently used websites). <br>
-A Link List page contains multiple entries. An entry has a description (e.g. "Dictionaries"), a Yes/No value for opening in Google Incognito, and a list of links.
+A Link List page contains multiple entries. An entry has a description (e.g. "Dictionaries"), a Yes/No value for opening in Google Incognito, and a list of links. <br>
+Run with ```python link_master.py```.
 
 ## Requirements
 - The [ConsoleListInterface](https://github.com/MihneaZar/ConsoleListInterface/) library for the console interface;
