@@ -9,7 +9,7 @@ import os
 try:
     gpsoauth_import = True
     import gpsoauth
-except:
+except ModuleNotFoundError:
     gpsoauth_import = False
 
 sys.stderr = open(f'{DATAPATH}/errors.txt', "a")
@@ -156,7 +156,7 @@ def keep_menu():
                     menu.separateInteraction(message=colored("Master Token saved.\n", "light_blue"))
                     break
                     
-                except:
+                except KeyError:
                     menu.separateInteraction(message=colored("Authentification failed, Master Token was not received.\n", "light_blue"))
 
         if option == "Set":

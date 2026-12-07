@@ -15,7 +15,7 @@ import re
 try:
     gkeepapi_imported = True
     import gkeepapi
-except:
+except ModuleNotFoundError:
     gkeepapi_imported = False
 
 HOMEPATH   = os.path.dirname(os.path.realpath(__file__)) 
@@ -764,7 +764,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
                 console.updateList(files)
                 console.updatePos(files.index(filename))
 
-            except:
+            except OSError:
                 console.separateInteraction(message=colored("Illegal character used in name.\n", "blue"))
 
             continue
