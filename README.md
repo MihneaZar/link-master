@@ -22,15 +22,15 @@ Only tested on Windows 11.
 As an additional functionality, the program can save the Link Lists to Google Keep. <br>
 For this, it requires a Google Master Token. <br>
 To obtain Google Master Token, a Google Access Token is required, and the explanation of how to get one is [here](https://github.com/rukins/gpsoauth-java/blob/b74ebca999d0f5bd38a2eafe3c0d50be552f6385/README.md#receiving-an-authentication-token). <br>
-If you already have your account's Google Master Token, you can save it directly through the setup. <br>
-Simply run ```python keep_setup.py```, and it will provide some additional information. 
+If you already have your account's Google Master Token, you can add it directly. <br>
+Simply run ```python keep_setup.py``` to configure the Google Keep upload, and the program will guide you through the necessary steps. 
 ### Important Notes
 - as the name suggests, the Master Token grants access to your **entire Google account**. Therefore, protect it with your life, and never share it or publish it online;
-- the app saves the Master Token only locally, in a file named ```.paths``` in the [metadata](metadata) folder. The Master Token is required for Google Keep uploads, but this feature is completely optional;
+- the app saves the Master Token only locally, in a file named ```.paths``` in the [data](data) folder. The Master Token is required for Google Keep uploads, but this feature is completely optional;
 - the program saves the link lists as separate Keep Notes under the label ```Link Master```. Do not add this label to any other notes, since the program deletes all previous notes labeled ```Link Master``` before uploading the new Link Lists. <br>
 
 Additionally, the path to a JSON Google Keep cache file can be provided through the setup, which the program will use to cache the Google Keep notes. This can be useful for a cache shared between programs. <br>
-Otherwise, it will save it in the [metadata](metadata) folder as ```.keep.json```.
+Otherwise, it will save it in the [data](data) folder as ```.keep.json```.
 
 ## Example Entries
 By default, the Link Master includes a Link List named ```Examples``` with the following examples for link formatting (ctrl+d shows the details of link entries): <br>
