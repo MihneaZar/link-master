@@ -82,7 +82,7 @@ def get_path(path, must_exist=True, check_dir=False, check_file=False, replace_q
     return realpath
 
 def keep_menu():
-    menu = MenuInterface(yaml.safe_load(open(f"{DATAPATH}/keep_menu.yaml")), dontPrintMenu=True)
+    menu = MenuInterface(yaml.safe_load(open(f"{DATAPATH}/keep_menu.yaml")), edgeColor="blue", dontPrintMenu=True)
 
     while True:
         info_message = ""
@@ -106,11 +106,11 @@ def keep_menu():
         option = option[:option.find(' ')] if ' ' in option else option
 
         if option == "What":
-            menu.separateInteraction(message=FULL_EXPLANATION, startAtTop=True)
+            menu.separateInteraction(message=FULL_EXPLANATION, startAtTop=True, printEdges=False)
             continue
 
         if option == "Change":
-            KEEP_TOKEN = menu.separateInteraction(function=lambda: input(colored("Paste Master Token here or leave empty to cancel:\n", "light_blue")), showCursor=True)
+            KEEP_TOKEN = menu.separateInteraction(function=lambda: input(colored("Paste Master Token here or leave empty to cancel:\n", "light_blue")), showCursor=True, printEdges=False)
             if KEEP_TOKEN and not KEEP_TOKEN.isspace():
                 if os.path.exists(f"{DATAPATH}/.paths"):
                     with open(f"{DATAPATH}/.paths", 'r', encoding='utf-8') as file:
@@ -132,7 +132,7 @@ def keep_menu():
 
             while True:
                 try:
-                    ACCESS_TOKEN = menu.separateInteraction(function=lambda: input(ACCESS_INSTRUCTIONS), showCursor=True)
+                    ACCESS_TOKEN = menu.separateInteraction(function=lambda: input(ACCESS_INSTRUCTIONS), showCursor=True, printEdges=False)
                     
                     if not ACCESS_TOKEN or ACCESS_TOKEN.isspace():
                         break
@@ -161,7 +161,7 @@ def keep_menu():
 
         if option == "Set":
             while True:
-                KEEP_PATH = menu.separateInteraction(function=lambda: input(f'{colored("Paste path to Keep Cache file, or leave empty to cancel", "light_blue")}:\n'), showCursor=True)
+                KEEP_PATH = menu.separateInteraction(function=lambda: input(f'{colored("Paste path to Keep Cache file, or leave empty to cancel", "light_blue")}:\n'), showCursor=True, printEdges=False)
                 try:
                     KEEP_PATH = get_path(KEEP_PATH, check_file=True)
                     
@@ -195,7 +195,7 @@ def keep_menu():
 
 
         if option == "Test":
-            menu.separateInteraction(function=test_gkeep_upload)
+            menu.separateInteraction(function=test_gkeep_upload, printEdges=False)
             continue
 
         if option in ["Exit", key.ESC, key.BACKSPACE]:

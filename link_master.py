@@ -249,7 +249,7 @@ def edit_entry(entry):
     menu_structure = yaml.safe_load(open(f"{DATAPATH}/link_list_edit.yaml"))
     menu_structure["Edit"]["Remove links"] = {f'{i}.': None for i in range(1, len(entry[LINKS]) + 1)}
     
-    menu = MenuInterface(menu_structure, submenuColor="light_blue", optionColor="light_blue", supressColorWarning=True, 
+    menu = MenuInterface(menu_structure, submenuColor="light_blue", optionColor="light_blue", pointerColor="light_blue", edgeColor="light_blue", supressColorWarning=True, 
                          dontPrintMenu=True, shownColumns=shutil.get_terminal_size()[0] // 23) # 23 is the minimum column width so that the column don't overwrite each other
 
     description   = None
@@ -271,7 +271,7 @@ def edit_entry(entry):
 
         if option == "Save":
             changed = (description or incognito or added_links or removed_links)
-            if not changed or menu.separateInteraction(function=lambda: yes_or_no(colored("Are you sure you want to save changes?", "light_blue"), NO)) == YES:
+            if not changed or menu.separateInteraction(function=lambda: yes_or_no(colored("Are you sure you want to save changes?", "light_blue"), NO, newline=False), showCursor=True) == YES:
                 all_links = entry[LINKS] + added_links
                 return description, incognito, [all_links[pos] for pos in range(len(all_links)) if (pos + 1) not in removed_links] 
             
@@ -280,7 +280,7 @@ def edit_entry(entry):
 
         if option == "Change":
             new_description = menu.separateInteraction(function=lambda: autocomplete([entry[DESC], description], prompt=f'{colored("New description", "light_blue")}: ', exitOnEsc=True), showCursor=True)
-            if new_description and not new_description.isspace() and new_description != entry[DESC]: # ignoring unchanged description
+            if new_description and not new_description.isspace(): 
                 description = new_description
             continue
 
@@ -292,7 +292,7 @@ def edit_entry(entry):
             continue
         
         if option == "Add":
-            new_links = menu.separateInteraction(function=get_links, showCursor=True)
+            new_links = menu.separateInteraction(function=get_links, showCursor=True, printEdges=False)
             menu.addOptions(['Remove links'], {f'{i}.': None for i in range(len(entry[LINKS] + added_links) + 1, len(entry[LINKS] + added_links + new_links) + 1)})
             added_links += new_links
             continue
@@ -325,7 +325,7 @@ def edit_entry(entry):
         # backspace and esc are treated as choosing the 'Cancel changes' option
         if option in ["Cancel", key.ESC, key.BACKSPACE]: 
             changed = (description or incognito or added_links or removed_links)
-            if not changed or menu.separateInteraction(function=lambda: yes_or_no(colored("Are you sure you want to cancel changes?", "light_blue"), NO)) == YES:
+            if not changed or menu.separateInteraction(function=lambda: yes_or_no(colored("Are you sure you want to cancel changes?", "light_blue"), NO, newline=False), showCursor=True) == YES:
                 return None, None, entry[LINKS]
 
 
@@ -371,7 +371,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
     
     json_data = json.load(open(json_file_path, encoding="utf-8"))
 
-    console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", helpSearchColor="light_blue")
+    console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
     console.updateList(json_data[DESCRIPTIONS])
     console.updatePos(0)
 
@@ -403,10 +403,10 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                                 validation += [str(no) for no in range(int(group[:group.find('-')]), int(group[group.find('-') + 1:]) + 1)]
                             else:
                                 validation += [group]
-                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{var_prompt}: ' if var_prompt else '', exitOnEsc=True), showCursor=True)
+                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{var_prompt}: ' if var_prompt else '', exitOnEsc=True), showCursor=True, printEdges=False)
                     else:
                         var_prompt = var[var.find(LINK_INPUT_START)+len(LINK_INPUT_START):var.find(LINK_INPUT_END)]
-                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{var_prompt}: ' if var_prompt else ''), showCursor=True)
+                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{var_prompt}: ' if var_prompt else ''), showCursor=True, printEdges=False)
             
             open_links = []
             for link in entry[LINKS]:
@@ -414,7 +414,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 if link.startswith("var "):
                     continue
 
-                link = console.separateInteraction(function=lambda: parse_link(link, vars), showCursor=True)
+                link = console.separateInteraction(function=lambda: parse_link(link, vars), showCursor=True, printEdges=False)
 
                 # link is None if custom input was cancelled
                 if link:
@@ -448,10 +448,10 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                                 validation += [str(no) for no in range(int(group[:group.find('-')]), int(group[group.find('-') + 1:]) + 1)]
                             else:
                                 validation += [group]
-                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{var_prompt}: ' if var_prompt else '', exitOnEsc=True), showCursor=True)
+                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{var_prompt}: ' if var_prompt else '', exitOnEsc=True), showCursor=True, printEdges=False)
                     else:
                         var_prompt = var[var.find(LINK_INPUT_START)+len(LINK_INPUT_START):var.find(LINK_INPUT_END)]
-                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{var_prompt}: ' if var_prompt else ''), showCursor=True)
+                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{var_prompt}: ' if var_prompt else ''), showCursor=True, printEdges=False)
                 
             open_links = []
             for link in entry[LINKS]:
@@ -459,23 +459,23 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 if link.startswith("var "):
                     continue
 
-                link = console.separateInteraction(function=lambda: parse_link(link, vars), showCursor=True)
+                link = console.separateInteraction(function=lambda: parse_link(link, vars), showCursor=True, printEdges=False)
 
                 # link is None if custom input was cancelled or it was invalidated
                 if link:
                     open_links.append(link)
 
             for link in open_links:
-                response = console.separateInteraction(message=colored("Downloading response...", "light_blue"), function=lambda: requests.get(link))
+                response = console.separateInteraction(message=colored("Downloading response...", "light_blue"), function=lambda: requests.get(link), printEdges=False)
 
-                save_dir = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Full path to save response at:', 'light_blue')} "), showCursor=True)
+                save_dir = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Full path to save response at:', 'light_blue')} "), showCursor=True, printEdges=False)
                 while (save_dir and not save_dir.isspace()) and (not os.path.isabs(save_dir) or not os.path.isdir(save_dir)):
-                    save_dir = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Directory not found, try again (leave empty to skip):', 'light_blue')} "), showCursor=True)
+                    save_dir = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Directory not found, try again (leave empty to skip):', 'light_blue')} "), showCursor=True, printEdges=False)
 
                 if not save_dir or save_dir.isspace():
                     continue
 
-                save_file = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Name of file (without extension) - it WILL overwrite:', 'light_blue')} "), showCursor=True)
+                save_file = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Name of file (without extension) - it WILL overwrite:', 'light_blue')} "), showCursor=True, printEdges=False)
                 saved = False
                 while not saved and (save_file and not save_file.isspace()):
                     try:
@@ -488,14 +488,14 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                             file.write(f'Website content:\n{response.text}')
                             saved = True
                     except Exception as e:
-                        save_file = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Illegal character in filename, try again (leave empty to skip):', 'light_blue')} "), showCursor=True)
+                        save_file = console.separateInteraction(function=lambda: input(f"{colored('Saving response from', 'light_blue')} {link}.\n{colored('Illegal character in filename, try again (leave empty to skip):', 'light_blue')} "), showCursor=True, printEdges=False)
             
             continue
 
 
         # creating new entry
         if command == key.CTRL_N:
-            description, incognito, links = console.separateInteraction(message=f'{colored("Add new entry:", "light_blue")}', function=create_entry, showCursor=True)
+            description, incognito, links = console.separateInteraction(message=f'{colored("Add new entry:", "light_blue")}', function=create_entry, showCursor=True, printEdges=False)
             
             if not description:
                 continue
@@ -520,7 +520,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 console.separateInteraction(message=colored("Link list is empty.\n", "light_blue"))
                 continue
 
-            console.separateInteraction(message=f'{print_entry_details(json_data[DATA][curr_pos], shorten_links=False)}\n')
+            console.separateInteraction(message=f'{print_entry_details(json_data[DATA][curr_pos], shorten_links=False)}\n', startAtTop=True, printEdges=False)
 
             continue
 
@@ -564,7 +564,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
             console.setTopText(f"Moving '{entry[DESC]}'\n")
             move_file_path, _ = json_file_loop(console, saved_pos)
             if not move_file_path or json_file_path == move_file_path:
-                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", helpSearchColor="light_blue")
+                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
                 console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
                 console.updateList(json_data[DESCRIPTIONS])
                 console.updatePos(curr_pos)
@@ -588,7 +588,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
 
             console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
 
-            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", helpSearchColor="light_blue")
+            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
             console.updateList(json_data[DESCRIPTIONS])
             console.updatePos(curr_pos)
 
@@ -606,7 +606,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
 
             copy_file_path, _ = json_file_loop(console, saved_pos)
             if not copy_file_path:
-                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", helpSearchColor="light_blue")
+                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
                 console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
                 console.updateList(json_data[DESCRIPTIONS])
                 console.updatePos(curr_pos)
@@ -637,7 +637,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
 
             console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
 
-            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", helpSearchColor="light_blue")
+            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
             console.updateList(json_data[DESCRIPTIONS])
             console.updatePos(curr_pos)
 
@@ -649,7 +649,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 console.separateInteraction(message=colored("Link list is empty.\n", "light_blue"))
                 continue
 
-            remove_answer = console.separateInteraction(function=lambda: yes_or_no(f"{colored('Are you sure you want to remove', 'light_blue')} {json_data[DESCRIPTIONS][curr_pos]}{colored('?', 'light_blue')}\n{colored('Data will be lost forever.', 'light_blue')}", default_answer=NO), showCursor=True)
+            remove_answer = console.separateInteraction(function=lambda: yes_or_no(f"{colored('Delete', 'light_blue')} {json_data[DESCRIPTIONS][curr_pos]} {colored('forever?', 'light_blue')}", default_answer=NO, newline=False), showCursor=True)
 
             if remove_answer == NO:
                 continue
@@ -675,11 +675,11 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
         # uploading to drive
         if command == key.CTRL_K:
             try:    
-                console.separateInteraction(function=gkeep_upload)
+                console.separateInteraction(function=gkeep_upload, printEdges=False)
 
             except Exception as e:
-                error_message = colored("Error encountered during Google Keep upload.\nPlease rerun setup with 'python3 setup.py' to see what the problem is.", "light_blue")
-                console.separateInteraction(message=f"{str(e)}\n{error_message}\n")
+                error_message = colored("Error encountered during Google Keep upload.\n", "light_blue") + colored("Please rerun setup with 'python3 setup.py' to see what the problem is.", "light_blue")
+                console.separateInteraction(message=f"{colored('Error name: ', 'light_blue')}{str(e)}{colored('.', 'light_blue')}\n{error_message}\n")
             
             console.upload = False # either the upload succeeded, so no need to upload again, or it failed, and it will fail again
             continue
@@ -697,7 +697,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
 
         # help menu
         if command == '?':
-            console.separateInteraction(function=lambda: MenuInterface.helpMenu(yaml.safe_load(open(f"{DATAPATH}/link_list_help_menu.yaml")), 'light_blue', 'cyan'))
+            console.separateInteraction(function=lambda: MenuInterface.helpMenu(yaml.safe_load(open(f"{DATAPATH}/link_list_help_menu.yaml")), 'light_blue', 'cyan', pointerColor="cyan", edgeColor="light_blue"))
 
         # quit application
         if command == key.ESC:
@@ -708,7 +708,6 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 try:
                     gkeep_upload()
                 except Exception as e:
-                    # console.separateInteraction(message=f"{str(e)}\nError encountered during Google Keep upload.\nPlease rerun setup with 'python3 setup.py' to see what the problem is.\n")
                     pass
             quit()
 
@@ -721,7 +720,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
     files = sorted([file[:file.rfind('.')] for file in os.listdir(JSONFOLDER) if 'zip' not in file])
     files = list(filter(lambda file: file[0] != '.', files)) if console.hideFiles else files
 
-    console.configure(specialCommands=FILE_COMMANDS_LIST, topTextColor="blue", itemColor="light_blue", pointerColor="light_blue", helpSearchColor="blue")
+    console.configure(specialCommands=FILE_COMMANDS_LIST, topTextColor="blue", itemColor="light_blue", pointerColor="light_blue", edgeColor="blue", helpSearchColor="blue")
     console.updateList(files)
     console.updatePos(saved_pos)
     
@@ -735,7 +734,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
 
         # creating new link list
         if command == key.CTRL_N:
-            filename = console.separateInteraction(function=lambda: input(f'{colored("Type name for new link list:", "blue")}\n'), showCursor=True)
+            filename = console.separateInteraction(function=lambda: input(f'{colored("Type name for new link list:", "blue")} '), showCursor=True)
             
             try:
                 # ignoring command if filename is empty
@@ -772,7 +771,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
         # rename link list
         if command == key.CTRL_R:
             file = files[curr_pos]
-            filename = console.separateInteraction(function=lambda: autocomplete([file], prompt=f'{colored("Rename", "blue")} {colored(file, "light_blue")} {colored("to:", "blue")}\n', exitOnEsc=True), showCursor=True)
+            filename = console.separateInteraction(function=lambda: autocomplete([file], prompt=f'{colored("Rename", "blue")} {colored(file, "light_blue")} {colored("to:", "blue")} ', exitOnEsc=True), showCursor=True)
 
             try:
                 # ignoring command if filename is empty
@@ -806,7 +805,6 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
                 
             except Exception as e:
                 console.separateInteraction(message=e)
-                # console.separateInteraction(message="Illegal character used in name.\n")
 
             continue
 
@@ -852,7 +850,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
         # toggle hidden lists
         if command == key.CTRL_T:
             if console.hideFiles:
-                console.hideFiles = (console.separateInteraction(function=lambda: yes_or_no(colored("Show hidden lists?", "light_blue"), default_answer=NO), showCursor=True) == NO)
+                console.hideFiles = (console.separateInteraction(function=lambda: yes_or_no(colored("Show hidden lists?", "light_blue"), default_answer=NO, newline=False), showCursor=True) == NO)
                 if not console.hideFiles:
                     curr_file = files[curr_pos]
                     files = sorted([file[:file.rfind('.')] for file in os.listdir(JSONFOLDER) if 'zip' not in file])
@@ -875,11 +873,11 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
         # uploading to drive
         if command == key.CTRL_K:
             try:    
-                console.separateInteraction(function=gkeep_upload)
+                console.separateInteraction(function=gkeep_upload, printEdges=False)
 
             except Exception as e:
-                error_message = colored("Error encountered during Google Keep upload.\nPlease rerun setup with 'python3 setup.py' to see what the problem is.", "light_blue")
-                console.separateInteraction(message=f"{str(e)}\n{error_message}\n")
+                error_message = colored("Error encountered during Google Keep upload.\n", "light_blue") + colored("Please rerun setup with 'python3 setup.py' to see what the problem is.", "light_blue")
+                console.separateInteraction(message=f"{colored('Error name: ', 'light_blue')}{str(e)}{colored('.', 'light_blue')}\n{error_message}\n")
             
             console.upload = False # either the upload succeeded, so no need to upload again, or it failed, and it will fail again
             continue
@@ -892,7 +890,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
 
         # help menu
         if command == '?':
-            console.separateInteraction(function=lambda: MenuInterface.helpMenu(yaml.safe_load(open(f"{DATAPATH}/link_master_help_menu.yaml"))))
+            console.separateInteraction(function=lambda: MenuInterface.helpMenu(yaml.safe_load(open(f"{DATAPATH}/link_master_help_menu.yaml")), pointerColor="light_blue", edgeColor="blue"))
 
         # quit application
         if command == key.ESC:
@@ -903,7 +901,6 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
                 try:
                     gkeep_upload()
                 except Exception as e:
-                    # console.separateInteraction(message=f"{str(e)}\nError encountered during Google Keep upload.\nPlease rerun setup with 'python3 setup.py' to see what the problem is.\n")
                     pass
             quit()
 
