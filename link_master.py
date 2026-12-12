@@ -345,12 +345,12 @@ def parse_link(link, vars):
                             validation += [str(no) for no in range(int(group[:group.find('-')]), int(group[group.find('-') + 1:]) + 1)]
                         else:
                             validation += [group]
-                    value = autocomplete(validation, prompt=f'{link_prompt}: ' if link_prompt else '', exitOnEsc=True)
+                    value = autocomplete(validation, prompt=f'{colored(link_prompt, "light_blue")}: ' if link_prompt else '', exitOnEsc=True)
                     if value not in validation:
                         return None
                 else:
                     link_prompt = link[pos:link.find(LINK_INPUT_END)]
-                    value = input(f'{link_prompt}: ' if link_prompt else '')
+                    value = input(f'{colored(link_prompt, "light_blue")}: ' if link_prompt else '')
 
             if value is None or value.isspace():
                 return None
@@ -403,10 +403,10 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                                 validation += [str(no) for no in range(int(group[:group.find('-')]), int(group[group.find('-') + 1:]) + 1)]
                             else:
                                 validation += [group]
-                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{var_prompt}: ' if var_prompt else '', exitOnEsc=True), showCursor=True, printEdges=False)
+                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{colored(var_prompt, "light_blue")}: ' if var_prompt else '', exitOnEsc=True), showCursor=True, printEdges=False)
                     else:
                         var_prompt = var[var.find(LINK_INPUT_START)+len(LINK_INPUT_START):var.find(LINK_INPUT_END)]
-                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{var_prompt}: ' if var_prompt else ''), showCursor=True, printEdges=False)
+                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{colored(var_prompt, "light_blue")}: ' if var_prompt else ''), showCursor=True, printEdges=False)
             
             open_links = []
             for link in entry[LINKS]:
@@ -448,10 +448,10 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                                 validation += [str(no) for no in range(int(group[:group.find('-')]), int(group[group.find('-') + 1:]) + 1)]
                             else:
                                 validation += [group]
-                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{var_prompt}: ' if var_prompt else '', exitOnEsc=True), showCursor=True, printEdges=False)
+                                vars[var_name] = console.separateInteraction(function=lambda: autocomplete(validation, prompt=f'{colored(var_prompt, "light_blue")}: ' if var_prompt else '', exitOnEsc=True), showCursor=True, printEdges=False)
                     else:
                         var_prompt = var[var.find(LINK_INPUT_START)+len(LINK_INPUT_START):var.find(LINK_INPUT_END)]
-                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{var_prompt}: ' if var_prompt else ''), showCursor=True, printEdges=False)
+                        vars[var_name] = console.separateInteraction(function=lambda: input(f'{colored(var_prompt, "light_blue")}: ' if var_prompt else ''), showCursor=True, printEdges=False)
                 
             open_links = []
             for link in entry[LINKS]:
