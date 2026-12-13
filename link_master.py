@@ -367,11 +367,10 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
     if not json_file_path:
         return
     
-    console.setTopText(f"{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}\n")
-    
     json_data = json.load(open(json_file_path, encoding="utf-8"))
 
-    console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
+    console.setTopText(f"{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}\n", dontPrintList=True)
+    console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue", dontPrintList=True)
     console.updateList(json_data[DESCRIPTIONS])
     console.updatePos(0)
 
@@ -561,11 +560,12 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
 
             entry = json_data[DATA][curr_pos]
 
-            console.setTopText(f"Moving '{entry[DESC]}'\n")
+            console.setTopText(f"Moving '{entry[DESC]}'\n", dontPrintList=True)
             move_file_path, _ = json_file_loop(console, saved_pos)
+            
             if not move_file_path or json_file_path == move_file_path:
-                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
-                console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
+                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue", dontPrintList=True)
+                console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n", dontPrintList=True)
                 console.updateList(json_data[DESCRIPTIONS])
                 console.updatePos(curr_pos)
                 continue
@@ -586,9 +586,8 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
             with open(json_file_path, 'w', encoding='utf-8') as file:
                 json.dump(json_data, file, ensure_ascii=False, indent=4)
 
-            console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
-
-            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
+            console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n", dontPrintList=True)
+            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue", dontPrintList=True)
             console.updateList(json_data[DESCRIPTIONS])
             console.updatePos(curr_pos)
 
@@ -602,12 +601,12 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
 
             entry = json_data[DATA][curr_pos]
 
-            console.setTopText(f"Copying '{entry[DESC]}'\n")
-
+            console.setTopText(f"Copying '{entry[DESC]}'\n", dontPrintList=True)
             copy_file_path, _ = json_file_loop(console, saved_pos)
+            
             if not copy_file_path:
-                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
-                console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
+                console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue", dontPrintList=True)
+                console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n", dontPrintList=True)
                 console.updateList(json_data[DESCRIPTIONS])
                 console.updatePos(curr_pos)
                 continue
@@ -620,7 +619,7 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
                 with open(json_file_path, 'w', encoding='utf-8') as file:
                     json.dump(json_data, file, ensure_ascii=False, indent=4)
                 
-                console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
+                console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n", dontPrintList=True)
 
                 console.updateList(json_data[DESCRIPTIONS])
 
@@ -635,9 +634,8 @@ def link_list_loop(console: ConsoleListInterface, json_file_path, saved_pos):
             with open(copy_file_path, 'w', encoding='utf-8') as file:
                 json.dump(copy_data, file, ensure_ascii=False, indent=4)
 
-            console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n")
-
-            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue")
+            console.setTopText(f"'{json_file_path[json_file_path.rfind('/') + 1:json_file_path.rfind('.')]}'\n", dontPrintList=True)
+            console.configure(specialCommands=LINK_COMMANDS_LIST, topTextColor="light_blue", itemColor="cyan", pointerColor="cyan", edgeColor="light_blue", helpSearchColor="light_blue", dontPrintList=True)
             console.updateList(json_data[DESCRIPTIONS])
             console.updatePos(curr_pos)
 
@@ -720,7 +718,7 @@ def json_file_loop(console: ConsoleListInterface, saved_pos=0):
     files = sorted([file[:file.rfind('.')] for file in os.listdir(JSONFOLDER) if 'zip' not in file])
     files = list(filter(lambda file: file[0] != '.', files)) if console.hideFiles else files
 
-    console.configure(specialCommands=FILE_COMMANDS_LIST, topTextColor="blue", itemColor="light_blue", pointerColor="light_blue", edgeColor="blue", helpSearchColor="blue")
+    console.configure(specialCommands=FILE_COMMANDS_LIST, topTextColor="blue", itemColor="light_blue", pointerColor="light_blue", edgeColor="blue", helpSearchColor="blue", dontPrintList=True)
     console.updateList(files)
     console.updatePos(saved_pos)
     
@@ -931,7 +929,7 @@ def main():
             link_list_loop(console, f'{JSONFOLDER}/{link_list}.json', saved_pos)
     
     while (True):
-        console.setTopText("Link Lists\n")
+        console.setTopText("Link Lists\n", dontPrintList=True)
         json_file_path = None
         while not json_file_path:
             json_file_path, saved_pos = json_file_loop(console, saved_pos)
