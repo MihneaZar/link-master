@@ -178,8 +178,8 @@ def print_entry_details(entry, removed_links=[], shorten_links=True):
         else:
             index_length = len("xx. ")
 
-        if shorten_links and shutil.get_terminal_size()[0] < index_length + len(name) - 1:
-            name = name[:shutil.get_terminal_size()[0] - index_length - 2] + '-'
+        if shorten_links and shutil.get_terminal_size()[0] - 2 < index_length + len(name) - 1:
+            name = name[:shutil.get_terminal_size()[0] - 2 - index_length - 2] + '-'
 
         print_entry += name
 
