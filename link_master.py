@@ -19,10 +19,10 @@ except ModuleNotFoundError:
     gkeepapi_imported = False
 
 HOMEPATH   = os.path.dirname(os.path.realpath(__file__)) 
-DATAPATH   = f"{HOMEPATH}/data"
-JSONFOLDER = f"{HOMEPATH}/json_data"
+DATAPATH   = f"{HOMEPATH}\\data"
+JSONFOLDER = f"{HOMEPATH}\\json_data"
 
-sys.stderr = open(f'{DATAPATH}/errors.txt', "a")
+sys.stderr = open(f'{DATAPATH}\\errors.txt', "a")
 
 FILENAME     = "Filename"
 DATA         = "Data"

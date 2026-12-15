@@ -12,7 +12,7 @@ try:
 except ModuleNotFoundError:
     gpsoauth_import = False
 
-sys.stderr = open(f'{DATAPATH}/errors.txt', "a")
+sys.stderr = open(f'{DATAPATH}\\errors.txt', "a")
 
 
 FULL_EXPLANATION = colored("""This is the setup for the optional feature of being able to save your links to Google Keep.
@@ -56,7 +56,7 @@ def test_gkeep_upload():
         input("Press enter to continue.")
         waitForEnter()
 
-# get absolute path of file/directory, whilst also checking for things are raising an error if check fails
+# get absolute path of file/directory, whilst also checking for things and raising an error if check fails
 def get_path(path, must_exist=True, check_dir=False, check_file=False, replace_quotes=True):
     if path == "":
         raise ValueError("empty")
@@ -93,12 +93,12 @@ def keep_menu():
                 KEEP_PATH  = lines[1].replace('\n', '') if 2 <= len(lines) else ""
 
                 if KEEP_TOKEN: 
-                    info_message += "There is a saved Master Token in 'metadata\\.paths'.\n"
+                    info_message += colored("There is a saved Master Token.", "light_blue") + '\n'
                 
                 if KEEP_PATH:
-                    info_message += f"Current saved path for Keep Cache: {KEEP_PATH}.\n"
+                    info_message += colored("There is a saved path for Keep Cache.", "light_blue") + '\n'
 
-        menu.changeMainMenuTitle(colored("Manage your Keep Token and Cache file\n", "blue") + colored(info_message, "light_blue"))    
+        menu.changeMainMenuTitle(colored("Manage your Keep Token and Cache file\n", "blue") + info_message)   
                 
         path = menu.interactWithMenu()
 
@@ -161,9 +161,23 @@ def keep_menu():
 
         if option == "Set":
             while True:
-                KEEP_PATH = menu.separateInteraction(function=lambda: input(f'{colored("Paste path to Keep Cache file, or leave empty to cancel", "light_blue")}:\n'), showCursor=True, printEdges=False)
+                if os.path.exists(f"{DATAPATH}/.paths"):
+                    with open(f"{DATAPATH}/.paths", 'r', encoding='utf-8') as file:
+                        lines = file.readlines()
+                        KEEP_PATH = lines[1].replace('\n', '') if 2 <= len(lines) else ""
+
+                else:
+                    KEEP_PATH = ""
+
+                if KEEP_PATH:
+                    input_prompt = colored("Current saved path: ", "blue") + colored(KEEP_PATH, "light_blue")
+                else:
+                    input_prompt = colored("No path saved, using default: ", "blue") + colored(f'{DATAPATH}\\.keep.json', "light_blue")
+                
+                input_prompt += '\n' + colored("Paste path to new Keep Cache file, or leave empty to cancel", "light_blue") + '\n'
+                KEEP_PATH = menu.separateInteraction(function=lambda: input(input_prompt), showCursor=True, printEdges=False)
                 try:
-                    KEEP_PATH = get_path(KEEP_PATH, check_file=True)
+                    KEEP_PATH = get_path(KEEP_PATH, must_exist=False)
                     
                     if os.path.exists(f"{DATAPATH}/.paths"):
                         with open(f"{DATAPATH}/.paths", 'r', encoding='utf-8') as file:
@@ -187,7 +201,7 @@ def keep_menu():
                     elif error == "not file":
                         error_message = "Path leads to a directory or another non-file system object.\n" 
                     elif error == "not exists":
-                        error_message = "Path does not lead to any system object.\n"
+                        error_message = "Path does not lead to an existing file.\n"
                     else:
                         error_message = "Unknown error.\n"
 
